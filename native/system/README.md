@@ -26,6 +26,8 @@ The [flock behavior contract](docs/flock-contract.md) maps descriptor, process, 
 
 Importing either entry does not load an addon. A missing Landlock executable probes unusable; a missing flock binding rejects acquisition. Neither path compiles or silently grants unsupported behavior.
 
+The `./scoped-read` entry loads the macOS arm64 system addon on demand. `ScopedDirectoryHandle.open` opens an absolute root with `O_NOFOLLOW_ANY`. Child opens, metadata, bounded directory listings and bounded regular-file reads resolve relative to the retained descriptor, with symlinks refused at every component. Dispose each handle when the request finishes. Queued native operations retain their own descriptor reference until completion.
+
 ## Support
 
 Linux x64/arm64 packages contain the static Landlock executable and separate glibc/musl `system.node` files. macOS x64/arm64 packages contain `system.node` only. Landlock additionally needs an enforcing Linux kernel; Windows uses the Harness's existing locking implementation. The [support matrix](docs/support-matrix.md) names builders and verification owners.

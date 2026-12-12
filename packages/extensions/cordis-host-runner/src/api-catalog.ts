@@ -3333,6 +3333,25 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'maiSdd',
+    summary: 'Scan and read specifications in the authenticated Peer’s current workspace.',
+    description: 'Scan and read specifications in the authenticated Peer’s current workspace.',
+    methods: [
+      {
+        signature: '@Remote({ resources: { workspace: (_sessionId, workspaceId) => workspaceId } }) async inspect( sessionId: SessionId, workspaceId: WorkspaceId, query: string, expansion: number, signal: AbortSignal, ): Promise<SpecCatalog>',
+        description: 'Discover Features and optionally search their permitted Markdown.',
+        parameters: [{ name: 'sessionId', description: 'Active Session from the browser, checked by the Gateway.' }, { name: 'workspaceId', description: 'Selected registered workspace, checked by the Gateway.' }, { name: 'query', description: 'Literal search text, or empty to browse.' }, { name: 'expansion', description: 'Positive directory window multiplier.' }, { name: 'signal', description: 'Request lifetime.' }],
+        returns: 'One catalog with optional search results.',
+      },
+      {
+        signature: '@Remote({ resources: { workspace: (_sessionId, workspaceId) => workspaceId } }) async read(sessionId: SessionId, workspaceId: WorkspaceId, documentId: SpecDocumentId, signal: AbortSignal): Promise<SpecContent>',
+        description: 'Read a complete, verified UTF-8 Markdown document.',
+        parameters: [{ name: 'sessionId', description: 'Authorized Session identity.' }, { name: 'workspaceId', description: 'Authorized workspace identity.' }, { name: 'documentId', description: 'Relative MAI document identity.' }, { name: 'signal', description: 'Request lifetime.' }],
+        returns: 'Text and version from the authorized source.',
+      },
+    ],
+  },
+  {
     key: 'mcpAccounts',
     summary: 'Shows each connector\'s MCP server account in the connector account registry.',
     description: 'Shows each connector\'s MCP server account in the connector account registry.',
@@ -12856,6 +12875,30 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'SkillViewOptions',
     declaration: 'export interface SkillViewOptions extends SkillLookupOptions {\n    readonly scope?: ScopeKey | undefined;\n}',
+  },
+  {
+    name: 'SpecCatalog',
+    declaration: 'export type SpecCatalog = {\n    readonly kind: \'missing\';\n} | {\n    readonly kind: \'catalog\';\n    readonly features: readonly SpecFeature[];\n    readonly incomplete: boolean;\n    readonly directoryLimited: boolean;\n    readonly canExpand: boolean;\n    readonly search?: {\n        readonly hits: readonly SpecHit[];\n        readonly incomplete: boolean;\n        readonly resultsLimited: boolean;\n    };\n};',
+  },
+  {
+    name: 'SpecContent',
+    declaration: 'export interface SpecContent {\n    readonly text: string;\n    readonly version: string;\n}',
+  },
+  {
+    name: 'SpecDocument',
+    declaration: 'export interface SpecDocument {\n    readonly id: SpecDocumentId;\n    readonly name: string;\n    readonly path: string;\n}',
+  },
+  {
+    name: 'SpecDocumentId',
+    declaration: 'export type SpecDocumentId = Branded<\'MaiSddDocumentId\'>;',
+  },
+  {
+    name: 'SpecFeature',
+    declaration: 'export interface SpecFeature {\n    readonly id: string;\n    readonly number: string;\n    readonly title: string;\n    readonly documents: readonly SpecDocument[];\n}',
+  },
+  {
+    name: 'SpecHit',
+    declaration: 'export type SpecHit = {\n    readonly kind: \'feature\';\n    readonly featureId: string;\n} | {\n    readonly kind: \'document\';\n    readonly featureId: string;\n    readonly document: SpecDocument;\n    readonly nameMatch: boolean;\n    readonly excerpt?: string;\n};',
   },
   {
     name: 'SpeechAutomaticChoice',

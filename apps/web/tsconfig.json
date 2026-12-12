@@ -182,6 +182,7 @@
     "tests/default-model.e2e.ts",
     "tests/model-menu-observer.e2e.ts",
     "tests/default-workspace.e2e.ts",
+    "tests/mai-sdd-dashboard.e2e.ts",
     "tests/new-session-refused.e2e.ts",
     "tests/github-ready-review.e2e.ts",
     "tests/streaming-fence-highlight.e2e.ts",

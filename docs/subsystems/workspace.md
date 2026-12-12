@@ -280,6 +280,39 @@ Host service backing the generated `ctx.remote.directoryPicker` namespace. The s
 
 Source: [`packages/api/workspace-controller/src/directory-picker.ts`](../../packages/api/workspace-controller/src/directory-picker.ts)
 
+<a id="ctxmaisdd--maisdddashboard"></a>
+
+### `ctx.maiSdd` — `MaiSddDashboard`
+
+Scan and read specifications in the authenticated Peer’s current workspace.
+
+```ts cordis-catalog
+/**
+ * Discover Features and optionally search their permitted Markdown.
+ * @param sessionId - Active Session from the browser, checked by the Gateway.
+ * @param workspaceId - Selected registered workspace, checked by the Gateway.
+ * @param query - Literal search text, or empty to browse.
+ * @param expansion - Positive directory window multiplier.
+ * @param signal - Request lifetime.
+ * @returns One catalog with optional search results.
+ */
+@Remote({ resources: { workspace: (_sessionId, workspaceId) => workspaceId } }) async inspect( sessionId: SessionId, workspaceId: WorkspaceId, query: string, expansion: number, signal: AbortSignal, ): Promise<SpecCatalog>
+
+/**
+ * Read a complete, verified UTF-8 Markdown document.
+ * @param sessionId - Authorized Session identity.
+ * @param workspaceId - Authorized workspace identity.
+ * @param documentId - Relative MAI document identity.
+ * @param signal - Request lifetime.
+ * @returns Text and version from the authorized source.
+ */
+@Remote({ resources: { workspace: (_sessionId, workspaceId) => workspaceId } }) async read(sessionId: SessionId, workspaceId: WorkspaceId, documentId: SpecDocumentId, signal: AbortSignal): Promise<SpecContent>
+```
+
+Types: [SessionId](core.md)
+
+Source: [`packages/workspace/mai-sdd-dashboard/src/index.ts`](../../packages/workspace/mai-sdd-dashboard/src/index.ts)
+
 <a id="ctxterminalcontroller--terminalcontroller"></a>
 
 ### `ctx.terminalController` — `TerminalController`

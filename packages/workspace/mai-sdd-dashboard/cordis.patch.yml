@@ -1,0 +1,3 @@
+- insert:
+    - id: mai-sdd-dashboard
+      name: '@deepseek-ai/dsh-mai-sdd-dashboard'

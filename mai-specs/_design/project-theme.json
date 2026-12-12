@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "generatedBy": "my-render-design-html",
+  "mode": "detected",
+  "brandName": "DeepSeek Harness",
+  "logoPath": null,
+  "defaultLayout": "sidebar",
+  "sources": ["package.json", "mai-specs/_ui/base.css"]
+}

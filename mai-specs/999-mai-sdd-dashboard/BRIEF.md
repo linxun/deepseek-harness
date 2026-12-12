@@ -28,4 +28,14 @@
 ## 产品规格
 
 - [PRD（待评审）](spec/PRD.md) 维护首版产品需求与验收标准。
-- [静态交互原型](spec/prototype/index.html) 展示工作台入口提案下的浏览、阅读和搜索状态。
+- [静态交互原型](spec/prototype/index.html) 展示从左侧导航页脚进入工作台后的浏览、阅读和搜索。
+
+## 技术方案
+
+- [技术方案](design/TECH_DESIGN.md) 依据 PRD 的 AC-01 至 AC-09，记录插件装配、受限读取、搜索、状态与验证任务。
+- [代码设计](design/CODE_DESIGN.md) · [HTML 审阅版](design/TECH_DESIGN.html) · [验证记录](design/VALIDATION.md)
+- [复评报告](review/design_review.md) 记录正式首发组合与仍需验证的实现条件。
+
+## 业务测试
+
+- [测试计划与执行记录](test/TEST_PLAN.md) 覆盖 AC-01 至 AC-09，并记录原型、入口探针、原生读取探针及正式产品的待验范围。

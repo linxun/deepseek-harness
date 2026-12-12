@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-generated-by="my-render-design-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MAI SDD Dashboard 技术方案</title>
+  <link rel="stylesheet" href="../../_design/review-base.css">
+  <link rel="stylesheet" href="../../_design/project-theme.css">
+  <script defer src="../../_design/review-runtime.js"></script>
+</head>
+<body data-layout="sidebar">
+  <header class="doc-topbar">
+    <div class="brand-id">
+
+      <span>DeepSeek Harness · 技术方案审阅</span>
+    </div>
+    <div class="topbar-right">
+      <nav class="doc-nav" data-toc aria-label="章节导航"><a href="#architecture">模块与权限</a><a href="#data">跨端数据</a><a href="#flow">刷新与切换</a><a href="#responsibilities">实现与取舍</a><a href="#code">代码设计</a><a href="#summary">评审决定</a></nav>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <main id="main-content">
+      <section class="hero" aria-labelledby="doc-title">
+        <div>
+          <h1 id="doc-title">MAI SDD Dashboard 技术方案</h1>
+          <p class="hero-lead">在 DeepSeek Harness 侧栏浏览当前项目的 Feature、搜索规格并阅读 Markdown。插件首版采用只读方式。</p>
+        </div>
+        <figure class="hero-graphic">
+          <div class="svg-stage"><svg viewBox="0 0 520 244" role="img" aria-labelledby="graph-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="graph-title">从右侧栏经 Typert 到受限规格树</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="var(--doc-brand)"/></marker></defs>
+  <g fill="var(--doc-surface)" stroke="var(--doc-brand)" stroke-width="1.4">
+    <rect x="12" y="27" width="136" height="66" rx="12"/>
+    <rect x="191" y="27" width="144" height="66" rx="12"/>
+    <rect x="378" y="27" width="130" height="66" rx="12"/>
+    <rect x="191" y="152" width="144" height="66" rx="12"/>
+    <rect x="378" y="152" width="130" height="66" rx="12"/>
+  </g>
+  <g fill="none" stroke="var(--doc-brand)" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M150 60h37"/><path d="M337 60h37"/><path d="M263 96v51"/><path d="M337 185h37"/>
+  </g>
+  <g font-family="var(--doc-font-sans)" text-anchor="middle" fill="var(--doc-text)" font-size="15">
+    <text x="80" y="64">页脚 → 右侧栏</text><text x="263" y="64">Typert RPC</text>
+    <text x="443" y="64">目录、搜索、正文</text><text x="263" y="189">校验工作区与会话</text>
+    <text x="443" y="189">受限规格文件</text>
+  </g>
+</svg></div>
+          <figcaption>工作区与会话经授权后，Host 从受限目录读规格。</figcaption>
+        </figure>
+
+      </section>
+      <div class="sections-flow">
+        <section class="doc-section" id="architecture"><h2><span data-icon="architecture" aria-hidden="true"></span>模块与权限</h2><p>Workspace 选择建立或复用 blank Session。用户从左侧导航页脚直接打开右栏页签。Host 校验工作区与 Session 归属，首发本地文件提供方使用 Darwin 全路径无链接打开。</p><figure class="diagram-card" data-diagram>
+      <div class="diagram-output" tabindex="0" hidden></div><figcaption>Host 返回当前所需的目录、命中摘要与选中文档。</figcaption>
+      <details><summary>查看图源</summary><pre data-mermaid>flowchart LR
+  accTitle: 插件架构与权限
+  UI[&quot;左侧页脚与右栏页签&quot;] --&gt; RPC[&quot;Typert Remote&quot;]
+  RPC --&gt; Auth[&quot;Workspace 与 Session 校验&quot;]
+  Auth --&gt; Reader[&quot;受限文件读取&quot;]
+  Reader --&gt; Specs[&quot;mai-specs 规格目录&quot;]
+  Reader --&gt; Search[&quot;同轮目录与正文搜索&quot;]
+  Search --&gt; UI</pre></details>
+    </figure></section>
+<section class="doc-section" id="data"><h2><span data-icon="database" aria-hidden="true"></span>跨端数据</h2><div class="table-wrap"><table><thead><tr><th>数据</th><th>承载内容</th></tr></thead><tbody>
+    <tr><td>目录</td><td>Feature 全目录名、标题、编号、Markdown 相对路径和覆盖状态。</td></tr>
+    <tr><td>命中</td><td>Feature 或文档标识、命中字段、纯文本片段和片段内范围。</td></tr>
+    <tr><td>正文</td><td>单文档文本与文件版本。浏览、搜索或打开文档均保持规格树只读。</td></tr></tbody></table></div></section>
+<section class="doc-section" id="flow"><h2><span data-icon="flow" aria-hidden="true"></span>刷新与切换</h2><p>以当前工作区、会话和页签标识约束异步结果。刷新重读目录与当前查询，选中文档存在时重新读取。权限撤销或项目切换时释放相关显示内容。</p><figure class="diagram-card" data-diagram>
+      <div class="diagram-output" tabindex="0" hidden></div><figcaption>刷新与查询都有独立身份检查，旧项目响应会被丢弃。</figcaption>
+      <details><summary>查看图源</summary><pre data-mermaid>sequenceDiagram
+  accTitle: 切换项目与新查询
+  participant C as Client 页签
+  participant H as Host 规格插件
+  participant F as 受限文件提供方
+  C-&gt;&gt;H: inspect 工作区 A 带查询
+  C-&gt;&gt;C: 切换到 B 并推进世代
+  C-&gt;&gt;H: inspect 工作区 B 最新查询
+  H-&gt;&gt;F: 校验后读取 B 的规格
+  H--&gt;&gt;C: B 的目录和匹配结果
+  C-&gt;&gt;C: 确认上下文与查询身份
+  H--&gt;&gt;C: A 的迟到结果
+  C-&gt;&gt;C: 丢弃旧身份</pre></details>
+    </figure></section>
+<section class="doc-section" id="responsibilities"><h2><span data-icon="module" aria-hidden="true"></span>实现与取舍</h2><ul><li>沿用宿主页签、locale 和 Markdown 渲染器。通过额外的图片策略避免文档自动加载外部资源。</li><li>按查询在 Host 读取，导航与结果使用同轮枚举。超出预算或部分文件无法读取时反馈范围。</li><li>复用 Typert 会话查找和工作区授权，权限与实际打开对象必须一致。</li></ul>
+    <div class="gap-note">设计探针通过：真实 Web 空白会话可以从左侧导航页脚打开和关闭临时页签。macOS arm64 原生探针验证了目录及普通文件的受限打开。产品装配与其他 Host 平台仍待验证。</div></section>
+<section class="doc-section" id="code"><h2><span data-icon="code" aria-hidden="true"></span>代码设计</h2><p>拟议变更范围。双面插件装配及读取能力详见 <a href="CODE_DESIGN.md">代码设计</a>。</p>
+    <pre><code class="language-diff">+ packages/workspace/mai-sdd-dashboard/src/             Host、Client、目录规则及 Remote
++ packages/workspace/mai-sdd-dashboard/cordis.patch.yml  同一 profile 行装配两面
+! packages/client/ui-primitives/src/client/markdown/    增加实例级图片策略
++ apps/web/tests/mai-sdd-dashboard.e2e.ts               真实 Loader / Gateway / 侧栏走查</code></pre>
+    <p>拟议代码：客户端提交结果前同时验证上下文、世代和通道序号。</p>
+    <pre><code class="language-typescript">type ContextIdentity = {
+  readonly workspaceId: WorkspaceId
+  readonly sessionId: SessionId
+  readonly tabId: TabId
+}
+type Channel = &#x27;catalog&#x27; | &#x27;query&#x27; | &#x27;document&#x27;
+
+function accept(current: ViewIdentity, ticket: RequestTicket): boolean {
+  return current.visible
+    &amp;&amp; sameContext(current.context, ticket.context)
+    &amp;&amp; current.generation === ticket.generation
+    &amp;&amp; current.latest[ticket.channel] === ticket.sequence
+    &amp;&amp; !ticket.signal.aborted
+}
+</code></pre></section>
+<section class="doc-section" id="summary"><h2><span data-icon="summary" aria-hidden="true"></span>评审决定</h2><p>已确认的首发范围为 Web 客户端、macOS arm64 本地 Host 和左侧导航页脚主入口。</p>
+    <p><a href="TECH_DESIGN.md">完整技术方案</a> · <a href="VALIDATION.md">验证记录</a> · <a href="../review/design_review.md">复评报告</a></p></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+.dashboard { overflow: auto; block-size: 100%; min-inline-size: 0; container-type: inline-size; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: .5px solid var(--dsw-alias-border-l2); }
+.workspace { min-inline-size: 0; overflow-wrap: anywhere; }
+.query { flex: 1 1 180px; min-inline-size: 0; }
+.query, .action, .back { padding: 5px 8px; border-radius: var(--dsw-radius-sm); color: inherit; background: var(--dsw-alias-bg-layer-1); border: .5px solid var(--dsw-alias-border-l2); font: inherit; }
+.query:focus-visible, .action:focus-visible, .row:focus-visible, .back:focus-visible, .path:focus-visible { outline: 2px solid var(--dsw-alias-link); outline-offset: -2px; }
+.action, .row, .back { cursor: pointer; }
+.action:disabled { cursor: default; }
+.entry { min-inline-size: 0; }
+.entry .action { display: flex; align-items: center; gap: 4px; min-inline-size: 32px; overflow-wrap: anywhere; }
+.entryNotice, .caption, .row small { color: var(--dsw-alias-label-secondary); }
+.notice { padding: 0 12px; }
+.panes { display: grid; grid-template-columns: minmax(180px, 32%) minmax(0, 1fr); }
+.navigation { padding: 8px; border-inline-end: .5px solid var(--dsw-alias-border-l2); }
+.row { display: block; width: 100%; min-inline-size: 0; padding: 6px 8px; border: 0; text-align: start; background: transparent; color: inherit; font: inherit; border-radius: var(--dsw-radius-sm); overflow-wrap: anywhere; }
+.row[aria-expanded="true"], .row[aria-current="true"] { background: var(--dsw-alias-interactive-bg-active); }
+.row span, .row small { display: block; }
+.documents { padding-inline-start: 12px; }
+.document { min-inline-size: 0; overflow-wrap: anywhere; padding: 12px; }
+.path { margin: 0 0 12px; color: var(--dsw-alias-label-secondary); font: inherit; }
+.back { display: none; margin-bottom: 8px; }
+@media (hover: hover) {
+  .row:hover, .action:enabled:hover, .back:hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+@container (width < 480px) {
+  .panes { display: block; }
+  .navigation { border-inline-end: 0; }
+  .panes[data-reading="true"] .navigation, .panes[data-reading="false"] .document { display: none; }
+  .back { display: inline-block; }
+}

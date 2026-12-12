@@ -6,7 +6,14 @@
 <title>MAI SDD Dashboard · 交互原型</title>
 <link rel="stylesheet" href="../../../_ui/base.css">
 <style>
-  .demo { width: min(1060px, calc(100% - 32px)); margin: 32px auto 0; }
+  .demo { width: min(1240px, calc(100% - 32px)); margin: 32px auto 0; }
+  .workspace-shell { display: grid; grid-template-columns: 186px minmax(0, 1fr); gap: 12px; }
+  .workspace-nav { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px; overflow-wrap: anywhere; }
+  .workspace-nav footer { display: grid; gap: 6px; }
+  .workspace-nav p { margin: 0; }
+  .workspace-nav button { text-align: left; }
+  .workspace-idle { min-height: 350px; display: grid; place-items: center; color: var(--muted); }
+  #close-dashboard { padding-block: 2px; margin: 0 0 4px auto; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 16px; border-bottom: .5px solid var(--line); }
   .project { margin-right: auto; overflow-wrap: anywhere; }
   .project small, .detail, .meta { color: var(--muted); }
@@ -33,6 +40,8 @@
   .back { display: none; }
   @media (max-width: 640px) {
     .demo { width: calc(100% - 16px); margin-top: 8px; }
+    .workspace-shell { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .workspace-nav { flex-direction: row; align-items: center; flex-wrap: wrap; padding: 8px 12px; }
     .toolbar { gap: 8px; padding: 8px 12px; }
     .search-form { max-width: none; order: 1; flex-basis: 100%; }
     .panes { display: block; min-height: 400px; }
@@ -46,32 +55,45 @@
 </head>
 <body>
 <div class="demo">
-  <section class="host-shell" aria-labelledby="view-title">
-    <header class="host-tabs"><span id="view-title" aria-current="page">MAI SDD Dashboard</span></header>
-    <div class="toolbar">
-      <div class="project"><small>工作区</small> <span id="project-name">deepseek-harness</span></div>
-      <form class="search-form" role="search">
-        <input id="query" type="search" aria-label="搜索规格" placeholder="搜索规格" autocomplete="off">
-        <button type="button" id="clear" hidden>清空搜索</button>
-      </form>
-      <button type="button" id="refresh">刷新规格</button>
-    </div>
-    <p class="banner" id="banner" role="status" hidden></p>
-    <main>
-      <div class="panes" id="panes" data-view="browse">
-        <nav id="navigator" class="navigator" aria-label="Feature"></nav>
-        <section class="reading" aria-label="关联文档">
-          <div class="reading-top">
-            <button type="button" class="back" id="back">返回文档列表</button>
-            <span class="meta" id="file-path"></span>
-          </div>
-          <article class="paper" id="paper" tabindex="-1"></article>
-        </section>
+  <div class="workspace-shell">
+    <aside class="host-shell workspace-nav" aria-label="左侧导航">
+      <p id="nav-workspace">deepseek-harness</p>
+      <footer>
+        <button type="button" id="open-dashboard" aria-controls="dashboard" aria-expanded="true">MAI SDD Dashboard</button>
+        <p class="detail" id="entry-notice" role="status" hidden>请先选择工作区</p>
+      </footer>
+    </aside>
+    <section class="host-shell workspace-idle" id="workspace-idle" hidden>新会话</section>
+    <section class="host-shell" id="dashboard" aria-labelledby="view-title">
+      <header class="host-tabs">
+        <span id="view-title" aria-current="page">MAI SDD Dashboard</span>
+        <button type="button" id="close-dashboard" aria-label="关闭 MAI SDD Dashboard">×</button>
+      </header>
+      <div class="toolbar">
+        <div class="project"><small>工作区</small> <span id="project-name">deepseek-harness</span></div>
+        <form class="search-form" role="search">
+          <input id="query" type="search" aria-label="搜索规格" placeholder="搜索规格" autocomplete="off">
+          <button type="button" id="clear" hidden>清空搜索</button>
+        </form>
+        <button type="button" id="refresh">刷新规格</button>
       </div>
-      <div id="notice" class="notice" hidden></div>
-    </main>
-    <span id="announcer" class="sr-only" role="status"></span>
-  </section>
+      <p class="banner" id="banner" role="status" hidden></p>
+      <main>
+        <div class="panes" id="panes" data-view="browse">
+          <nav id="navigator" class="navigator" aria-label="Feature"></nav>
+          <section class="reading" aria-label="关联文档">
+            <div class="reading-top">
+              <button type="button" class="back" id="back">返回文档列表</button>
+              <span class="meta" id="file-path"></span>
+            </div>
+            <article class="paper" id="paper" tabindex="-1"></article>
+          </section>
+        </div>
+        <div id="notice" class="notice" hidden></div>
+      </main>
+      <span id="announcer" class="sr-only" role="status"></span>
+    </section>
+  </div>
   <aside class="prototype-controls" aria-label="原型控制">
     <span>静态原型 · 样例数据</span>
     <label>场景 <select id="state">
@@ -139,7 +161,8 @@
 <script>
 const elements = Object.fromEntries(
   ['project-name', 'query', 'clear', 'refresh', 'banner', 'panes', 'navigator', 'file-path', 'paper',
-    'notice', 'announcer', 'back', 'state', 'theme'].map((id) => [id, document.getElementById(id)]),
+    'notice', 'announcer', 'back', 'state', 'theme', 'dashboard', 'workspace-idle', 'nav-workspace',
+    'open-dashboard', 'close-dashboard', 'entry-notice'].map((id) => [id, document.getElementById(id)]),
 );
 const features = [
   { id: '999', title: 'MAI SDD Dashboard', files: [
@@ -162,6 +185,7 @@ let selection = { feature: features[0], file: features[0].files[0] };
 let browseSelection;
 let reading = false;
 let refreshTimer;
+let dashboardOpen = true;
 
 function node(tag, value, className) {
   const item = document.createElement(tag);
@@ -289,6 +313,12 @@ function render() {
     permission: '没有读取此规格的权限',
     'scan-error': '无法读取规格',
   }[scene];
+  const workspaceSelected = scene !== 'no-workspace';
+  const dashboardVisible = dashboardOpen && workspaceSelected;
+  elements.dashboard.hidden = !dashboardVisible;
+  elements['workspace-idle'].hidden = dashboardVisible;
+  elements['nav-workspace'].hidden = !workspaceSelected;
+  elements['open-dashboard'].setAttribute('aria-expanded', String(dashboardVisible));
   elements['project-name'].textContent = scene === 'no-workspace' ? '—' : 'deepseek-harness';
   elements.query.disabled = Boolean(unavailable) || scene === 'loading';
   elements.refresh.disabled = ['loading', 'no-workspace', 'permission'].includes(scene);
@@ -344,6 +374,8 @@ function refresh() {
 elements.state.addEventListener('change', () => {
   clearTimeout(refreshTimer);
   scene = elements.state.value;
+  dashboardOpen = scene !== 'no-workspace';
+  elements['entry-notice'].hidden = scene !== 'no-workspace';
   elements.query.value = scene === 'zero' ? '部署回滚值班表' : '';
   selection = { feature: features[0], file: scene === 'missing-docs' ? null : features[0].files[0] };
   browseSelection = undefined;
@@ -375,6 +407,21 @@ elements.back.addEventListener('click', () => {
   focusNavigation();
 });
 elements.refresh.addEventListener('click', refresh);
+elements['open-dashboard'].addEventListener('click', () => {
+  if (scene === 'no-workspace') {
+    elements['entry-notice'].hidden = false;
+    return;
+  }
+  dashboardOpen = true;
+  render();
+  if (elements.query.disabled) elements['close-dashboard'].focus();
+  else elements.query.focus();
+});
+elements['close-dashboard'].addEventListener('click', () => {
+  dashboardOpen = false;
+  render();
+  elements['open-dashboard'].focus();
+});
 render();
 </script>
 </body>

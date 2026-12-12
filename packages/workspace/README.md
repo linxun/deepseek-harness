@@ -25,6 +25,7 @@ The workspace family lets a host product keep an ordered list of named projects 
 | Package | Role | ctx key |
 |---|---|---|
 | [`workspace`](workspace/README.md) | Provides named, ordered projects with the sessions that ran in each directory | `ctx.workspaceRegistry` |
+| [`mai-sdd-dashboard`](mai-sdd-dashboard/README.md) | Optional read-only MAI specification browser for Harness Web | `ctx.maiSdd` |
 
 -----
 

@@ -47,6 +47,12 @@ export interface MarkdownDelegate {
   } | undefined
   /** Ordinary HTTP(S) activation; absent handlers retain native anchor behavior. */
   readonly openExternalLink?: MarkdownExternalLinkHandler | undefined
+  /** Return false to render an absolute link as text. */
+  readonly allowExternalLink?: ((href: string) => boolean) | undefined
+  /** Return false to render a decoded file link as text. */
+  readonly allowFileLink?: ((path: string) => boolean) | undefined
+  /** Render image alternate text without loading previews or authored URLs. */
+  readonly omitImages?: boolean | undefined
   /**
    * Open a decoded local destination from settled Markdown; absent handlers leave plain text.
    * @param path - Absolute or workspace-relative file path.
@@ -83,9 +89,13 @@ export function MarkdownDelegateProvider({
   fileImages,
   getTriggerProps,
   renderCode,
+  allowExternalLink,
+  allowFileLink,
+  omitImages,
 }: MarkdownDelegateProviderProps): ReactNode {
-  const delegate = useMemo(() => ({ openExternalLink, openFile, fileImages, getTriggerProps, renderCode }),
-    [openExternalLink, openFile, fileImages, getTriggerProps, renderCode])
+  const delegate = useMemo(() => ({
+    openExternalLink, openFile, fileImages, getTriggerProps, renderCode, allowExternalLink, allowFileLink, omitImages,
+  }), [openExternalLink, openFile, fileImages, getTriggerProps, renderCode, allowExternalLink, allowFileLink, omitImages])
   return (
     <MarkdownDelegateContext.Provider value={delegate}>
       {children}

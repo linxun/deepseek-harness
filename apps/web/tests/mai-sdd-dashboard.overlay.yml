@@ -1,0 +1,4 @@
+- id: mai-sdd-dashboard
+  config:
+    directoryEntries: 4
+    maxDirectoryEntries: 8
