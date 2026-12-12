@@ -177,6 +177,8 @@ flowchart LR
   svc_credentialsController["ctx.credentialsController<br/>Host credential-surface Remote controller"]
   svc_modelController["ctx.modelController<br/>Host model catalog and default"]
   svc_settingsController["ctx.settingsController<br/>Host settings-surface Remote controller"]
+  pkg_mai_sdd_dashboard["mai-sdd-dashboard"]
+  svc_maiSdd["ctx.maiSdd<br/>MAI specification browser"]
   svc_workspaceFiles["ctx.workspaceFiles<br/>Host workspace file Remote service"]
   svc_workspaceChanges["ctx.workspaceChanges<br/>Host per-turn changed-file summaries"]
   svc_terminalController["ctx.terminalController<br/>Session interactive terminal Remote controller"]
@@ -502,6 +504,7 @@ flowchart LR
   pkg_llm_replay --> svc_llm
   pkg_lsp --> svc_lsp
   pkg_lsp_stdio --> svc_lsp
+  pkg_mai_sdd_dashboard --> svc_maiSdd
   pkg_mcp_account --> svc_mcpAccounts
   pkg_mcp_client --> svc_mcpClientHost
   pkg_mcp_client --> svc_mcpResources
@@ -868,6 +871,7 @@ flowchart LR
 | `ctx.credentialsController` | `core` | [`api-settings-controller`](../packages/api/settings-controller) | - | - | - | Projects the credential-reference seam onto the generated Remote namespace: batch fan-out, view projection, and refusal mapping live here, not on the seam Definition. |
 | `ctx.modelController` | `service` | [`api-settings-controller`](../packages/api/settings-controller) | - | - | - | Lists available models and initializes the account model selection. |
 | `ctx.settingsController` | `core` | [`api-settings-controller`](../packages/api/settings-controller) | - | - | - | Projects the user-settings seam onto the generated Remote namespace: the read is always redacted and every refusal is classified here, not on the seam Definition. |
+| `ctx.maiSdd` | `core` | [`mai-sdd-dashboard`](../packages/workspace/mai-sdd-dashboard) | - | - | - | Lists, searches and reads Markdown under mai-specs for an authorized workspace and Session on a local macOS arm64 Host. |
 | `ctx.workspaceFiles` | `core` | [`api-workspace-files`](../packages/api/workspace-files) | - | - | - | Serves stat, paged text, byte windows, directory listings, and the change feed for files inside a Session's workspace root, confined by lstat, containment, and a stat re-check. |
 | `ctx.workspaceChanges` | `core` | [`workspace-changes`](../packages/deliverables/workspace-changes) | - | - | - | Serves the summary each workspace/changes event announced and each listed file's turn-start and turn-end comparison, by Session and event sequence, until that Session is disposed; the log carries only the turn. |
 | `ctx.terminalController` | `core` | [`api-terminal-controller`](../packages/api/terminal-controller) | - | - | - | Owns user terminal processes, default shell resolution and bounded screen recovery through the subprocess provider and typed Remote transport. |

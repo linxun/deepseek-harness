@@ -77,7 +77,8 @@ for (const name of readdirSync(join(root, 'packages')).sort()) {
     const temporary = mkdtempSync(join(root, '.release', 'native-build-'))
     try {
       const pending = join(temporary, basename(output))
-      const result = spawnSync(compiler, [...flags, '-o', pending, join(root, source)], { stdio: 'inherit' })
+      const addonSources = binary.kind === 'node-api' ? [join(root, 'packages/entry/src/scoped-read.c')] : []
+      const result = spawnSync(compiler, [...flags, '-o', pending, join(root, source), ...addonSources], { stdio: 'inherit' })
       if (result.error) throw result.error
       if (result.status !== 0) throw new Error(`build: ${compiler} failed for ${binary.path}`)
       // Readers never see a truncated addon when source checks build concurrently.

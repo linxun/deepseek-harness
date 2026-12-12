@@ -569,6 +569,13 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Projects the user-settings seam onto the generated Remote namespace: the read is always redacted and every refusal is classified here, not on the seam Definition.',
   },
   {
+    key: 'maiSdd',
+    pkg: 'mai-sdd-dashboard',
+    title: 'MAI specification browser',
+    mode: 'core',
+    note: 'Lists, searches and reads Markdown under mai-specs for an authorized workspace and Session on a local macOS arm64 Host.',
+  },
+  {
     key: 'workspaceFiles',
     pkg: 'api-workspace-files',
     title: 'Host workspace file Remote service',

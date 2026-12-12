@@ -601,7 +601,8 @@ function MarkdownAnchor({ href, glyph, children }: {
   readonly glyph: boolean
   readonly children: ReactNode[]
 }): ReactNode {
-  const { openExternalLink, getTriggerProps } = useMarkdownDelegate()
+  const { openExternalLink, getTriggerProps, allowExternalLink } = useMarkdownDelegate()
+  if (allowExternalLink?.(href) === false) return <>{children}</>
   const external = ['http:', 'https:'].includes(new URL(href).protocol)
   const open = external ? openExternalLink : undefined
   return (
@@ -636,11 +637,11 @@ function MarkdownFileLink({ file, glyph, children }: {
   readonly glyph: boolean
   readonly children: ReactNode[]
 }): ReactNode {
-  const { openFile, fileImages, getTriggerProps } = useMarkdownDelegate()
+  const { openFile, fileImages, getTriggerProps, allowFileLink, omitImages } = useMarkdownDelegate()
   const [load] = useState(nextImageLoad)
-  if (openFile === undefined) return <>{children}</>
+  if (openFile === undefined || allowFileLink?.(file.path) === false) return <>{children}</>
   // Pure-image anchors already contain their preview and keep one navigation target.
-  const preview = glyph && classifyLinkPath(file.path) === 'image' ? fileImages : undefined
+  const preview = !omitImages && glyph && classifyLinkPath(file.path) === 'image' ? fileImages : undefined
   const resolved = preview?.resolve(file.path)
   const src = resolved === undefined ? undefined : freshImageUrl(resolved, load)
   const anchor = (
@@ -690,8 +691,9 @@ function MarkdownImage({ destination, alt, pathImages, streaming, inLink }: {
   streaming: boolean
   inLink: boolean
 }): ReactNode {
-  const { fileImages } = useMarkdownDelegate()
+  const { fileImages, omitImages } = useMarkdownDelegate()
   const [load] = useState(nextImageLoad)
+  if (omitImages) return <span className={css.imageAlt}>{alt}</span>
   const file = streaming ? undefined : parseFileLink(destination)
   const resolved = file === undefined ? undefined : fileImages?.resolve(file.path)
   const src = resolved === undefined ? imageSource(destination, pathImages, load) : freshImageUrl(resolved, load)

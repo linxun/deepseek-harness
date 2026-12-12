@@ -153,11 +153,14 @@ static napi_value try_lock(napi_env env, napi_callback_info info) {
   return NULL;
 }
 
+napi_status register_scoped_read(napi_env env, napi_value exports);
+
 NAPI_MODULE_INIT() {
   napi_value function;
   if (napi_create_function(env, "tryLock", NAPI_AUTO_LENGTH, try_lock,
                            NULL, &function) != napi_ok ||
-      napi_set_named_property(env, exports, "tryLock", function) != napi_ok) {
+      napi_set_named_property(env, exports, "tryLock", function) != napi_ok ||
+      register_scoped_read(env, exports) != napi_ok) {
     return NULL;
   }
   return exports;

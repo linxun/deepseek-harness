@@ -26,6 +26,8 @@ kind: "package-library"
 
 导入任一入口都不会加载 addon。Landlock 可执行文件缺失时探测为不可用；flock 绑定缺失时拒绝获取。两条路径都不会进行编译，也不会静默允许不受支持的行为。
 
+`./scoped-read` 按需加载 macOS arm64 系统扩展。`ScopedDirectoryHandle.open` 使用 `O_NOFOLLOW_ANY` 打开绝对根路径。打开子目录、读取元数据、有限目录枚举和有限普通文件读取都相对于保留的描述符进行，并拒绝各层级的符号链接。请求结束时处置每个句柄。已排队的原生操作保有独立的描述符引用，直至操作完成。
+
 ## Support
 
 Linux x64/arm64 包包含静态 Landlock 可执行文件，以及分别用于 glibc/musl 的 `system.node` 文件。macOS x64/arm64 包仅包含 `system.node`。Landlock 还需要支持强制执行的 Linux 内核；Windows 使用 Harness 既有锁实现。[支持矩阵](docs/support-matrix.md) 指定构建者与验证负责人。

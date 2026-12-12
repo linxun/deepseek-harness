@@ -228,6 +228,8 @@ Markdown 链接图标保留完整图标框及内部留白。与前文的外间�
 
 `MarkdownDelegate.getTriggerProps` 接收明确的文件、链接或原图目标并返回手势 props。文件路径与行号通过回调传递。文件引用可提供 `contextMenuProps`；`ImageLightbox.contextMenuProps` 转发原图手势。图片菜单持有焦点时负责 Escape 与 Tab，先返回预览再关闭预览。
 
+`MarkdownDelegateProvider` 可以限制其渲染子树中的链接。`allowExternalLink` 和 `allowFileLink` 可以将已解析的链接目标呈现为纯文本。`omitImages` 显示替代文字，跳过图像预览及 URL 加载。
+
 <a id="model-experience"></a>
 ## 模型体验
 

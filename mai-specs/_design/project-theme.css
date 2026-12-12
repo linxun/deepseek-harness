@@ -1,0 +1,27 @@
+:root, [data-theme="light"] {
+  --doc-brand: #2e5dc2;
+  --doc-brand-strong: #224caa;
+  --doc-brand-soft: #e5edff;
+  --doc-bg: #f9fafb;
+  --doc-surface: #fff;
+  --doc-surface-muted: #f2f4f7;
+  --doc-text: #0f1115;
+  --doc-text-secondary: #61666b;
+  --doc-border: #e1e5ee;
+  --doc-radius: 12px;
+  --doc-radius-sm: 8px;
+  --doc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --doc-font-mono: "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --doc-brand: #9cb9ff;
+  --doc-brand-strong: #b7cdff;
+  --doc-brand-soft: #304776;
+  --doc-bg: #151517;
+  --doc-surface: #1b1b1c;
+  --doc-surface-muted: #242426;
+  --doc-text: #f9fafb;
+  --doc-text-secondary: #b5bbc3;
+  --doc-border: #38383c;
+}

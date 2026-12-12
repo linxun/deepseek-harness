@@ -1,0 +1,39 @@
+- region "MAI SDD Dashboard":
+  - text: Workspace · MAI fixture
+  - searchbox "Search specifications": SCOPE
+  - button "Clear search"
+  - button "Refresh specifications"
+  - status: Some documents could not be read. Results may be incomplete
+  - navigation "Features":
+    - status: 3 results
+    - button "Scope.md 999 字面验收范围 / design/Scope.md File name"
+    - 'button "Scope.md 999 字面验收范围 / spec/Scope.md File name · Content # Product marker Unique scope. [Design](../design/Scope.md). - list item > …"'
+    - button "intro.md 999 字面验收范围 / spec/intro.md Content Another scope entry."
+  - article "Related documents":
+    - heading "字面验收范围 / spec/Scope.md" [level=2]
+    - heading "Product marker" [level=1]
+    - paragraph:
+      - text: Unique scope.
+      - button "Design"
+      - text: .
+    - list:
+      - listitem: list item
+    - blockquote:
+      - paragraph: quoted text
+    - table:
+      - rowgroup:
+        - row "Column":
+          - columnheader "Column"
+      - rowgroup:
+        - row "Value":
+          - cell "Value"
+    - text: Code
+    - button "Wrap" [pressed]
+    - button "Copy"
+    - code: code sample
+    - paragraph: external fixture
+    - paragraph:
+      - text: Outside
+      - link "Website":
+        - /url: https://example.invalid/page
+      - text: Mail

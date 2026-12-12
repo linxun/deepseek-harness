@@ -17,6 +17,10 @@
       "types": "./lib/flock.d.ts",
       "default": "./lib/flock.js"
     },
+    "./scoped-read": {
+      "types": "./lib/scoped-read.d.ts",
+      "default": "./lib/scoped-read.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -24,7 +28,8 @@
     "lib/",
     "!lib/*.tsbuildinfo",
     "src/main.c",
-    "src/flock.c"
+    "src/flock.c",
+    "src/scoped-read.c"
   ],
   "scripts": {
     "build:js": "tsc-compat -b",

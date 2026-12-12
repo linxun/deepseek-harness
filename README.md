@@ -16,47 +16,52 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 ## Run
 
-### Run from `npm`
+<a id="run-from-source"></a>
 
-Install `Node.js`, then run:
+### MAI SDD Dashboard
 
-```sh
-npx @deepseek-ai/dsh web
-```
+This branch includes [MAI SDD Dashboard](packages/workspace/mai-sdd-dashboard/README.md), a read-only specification browser for DeepSeek Harness Web. It scans the current workspace’s `mai-specs/` directory, groups Markdown files by Feature and searches Feature titles, filenames and document text. Browsing and search work without an API key or a chat message.
 
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
-
-### Run from source
-
-To run from a repository checkout:
+**Prepare the environment.** Use a local Host on an Apple silicon Mac with Xcode Command Line Tools and native arm64 Node.js. Use Node.js 26.15.0 and the pnpm version pinned in the root `package.json`. Run them from the root of this branch’s checkout containing `packages/workspace/mai-sdd-dashboard/`. The build produces the plugin and its native macOS reader.
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
-pnpm install
-pnpm run build
-pnpm dsh web
+node -p "process.version + ' ' + process.platform + ' ' + process.arch"
+pnpm --version
+xcode-select -p
+pnpm install --frozen-lockfile
+pnpm run build:artifacts
+pnpm run build:check
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+**Configure and start.** Check that the first command printed `darwin arm64`. Link the local plugin to the Web profile once. The configuration check should print `- id: mai-sdd-dashboard`. Open the full local URL printed by the server.
 
-## Community and support
+```sh
+pnpm dsh plugin --profile web add ./packages/workspace/mai-sdd-dashboard
+pnpm dsh web --dump-config | grep 'id: mai-sdd-dashboard'
+pnpm dsh web --no-open
+```
 
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
+For later starts in the same checkout, run `pnpm dsh web --no-open`. If the default port 3080 is in use (`EADDRINUSE`), run `pnpm dsh web --port 3081 --no-open` and open the URL from that launch. Stop the server with Ctrl+C. Rebuild after editing the plugin and restart the server.
 
-## Contributing
+**Verify with this repository.**
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+1. On first launch, read the preview notice and continue. Click **Add workspace** and select this repository’s root, the directory containing `mai-specs/`.
+2. Open **MAI SDD Dashboard** from the left navigation footer. Find **999 MAI SDD Dashboard** in the right sidebar.
+3. Search for `PRD.md`, open `spec/PRD.md` and check for the heading “PRD：MAI SDD Dashboard”. Search for `AC-08` to see text excerpts. Clear the search to return to the catalog. Click **Refresh specifications** after external edits.
 
-## Development
+**Run the automated checks.** On a Mac with Google Chrome installed, run the following command. The two cases cover scoped reads through the Gateway and browser interactions.
 
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
+```sh
+DSH_MAI_TEST_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  pnpm exec vitest run --config vitest.web.config.ts apps/web/tests/mai-sdd-dashboard.e2e.ts
+```
 
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
+**Feature 999 SDD documents** live in `mai-specs/999-mai-sdd-dashboard/`.
 
-For agents, follow [AGENTS.md](AGENTS.md).
+- [Brief](mai-specs/999-mai-sdd-dashboard/BRIEF.md) · [PRD](mai-specs/999-mai-sdd-dashboard/spec/PRD.md) · [Prototype](mai-specs/999-mai-sdd-dashboard/spec/prototype/index.html)
+- [Technical design](mai-specs/999-mai-sdd-dashboard/design/TECH_DESIGN.md) · [Code design](mai-specs/999-mai-sdd-dashboard/design/CODE_DESIGN.md) · [Validation](mai-specs/999-mai-sdd-dashboard/design/VALIDATION.md)
+- [Design review](mai-specs/999-mai-sdd-dashboard/review/design_review.md) · [Test plan and results](mai-specs/999-mai-sdd-dashboard/test/TEST_PLAN.md) · [Code review and follow-up](mai-specs/999-mai-sdd-dashboard/review/code_review.md)
+
 
 ## Citation
 

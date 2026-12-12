@@ -228,6 +228,8 @@ These pages place the atoms in the client stack and the design system.
 
 `MarkdownDelegate.getTriggerProps` receives explicit file, URL, or original-image targets and returns gesture props. File paths and line numbers are carried by callbacks. File mentions can supply `contextMenuProps`; `ImageLightbox.contextMenuProps` delegates the original image gesture. An image menu owns Escape and Tab while it holds focus, returning to the preview before closing it.
 
+A `MarkdownDelegateProvider` can restrict links for its rendered subtree. `allowExternalLink` and `allowFileLink` can turn resolved destinations into plain text. `omitImages` shows alternate text and skips image previews and URL loads.
+
 <a id="model-experience"></a>
 ## Model Experience
 

@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/workspace/mai-sdd-dashboard/README.md
+/:
+  en: e30b807b0545e7d0
+  zh: 6cb8beb8b341154d
+/mai-sdd-dashboard:
+  en: af8e9359c5d01244
+  zh: 59c1298f208ceaa5
+/mai-sdd-dashboard/summary:
+  en: efe32623664a52f7
+  zh: df706a1824993e91
+/mai-sdd-dashboard/table-of-contents:
+  en: 78ee7a6967089783
+  zh: d4a3a313421717ce
+/mai-sdd-dashboard/enable-the-plugin:
+  en: 0e489ffe9da38138
+  zh: cedffa9ca27140ef
+/mai-sdd-dashboard/read-access:
+  en: 3fc3375cbdbeff43
+  zh: 17cea1d7db314fb8
+/mai-sdd-dashboard/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/mai-sdd-dashboard/model-experience/browsing-specifications:
+  en: 825f4eb42244136e
+  zh: 55dfc0e8005fb65d
+/mai-sdd-dashboard/model-experience/browsing-specifications/what-the-model-sees:
+  en: 47c04adee6ad434a
+  zh: 9e82e53660ff6e70
+/mai-sdd-dashboard/model-experience/browsing-specifications/token-effect:
+  en: 67a698b883c39278
+  zh: b4ca17ab011a0737
+/mai-sdd-dashboard/model-experience/browsing-specifications/kv-cache-effect:
+  en: cb668064d5163dc7
+  zh: 4ac8f2a5e1cbb8d3
+/mai-sdd-dashboard/known-limitations-and-deferred-work:
+  en: 57eaf59f79e3cad2
+  zh: c548dd1c236cd3d7
+/mai-sdd-dashboard/known-limitations-and-deferred-work/dev-note:
+  en: bcad084d1a39cb3c
+  zh: 30cb7c6612b4815a

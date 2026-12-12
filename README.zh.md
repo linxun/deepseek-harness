@@ -1,4 +1,4 @@
-# DeepSeek Harness
+# DeepSeek Harness with MAI SDD Dashboard
 
 [English](README.md) | 中文
 
@@ -18,64 +18,54 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 ## 运行
 
-### 通过 `npm` 运行
-
-安装 `Node.js`，然后运行：
-
-```sh
-npx @deepseek-ai/dsh web
-```
-
-该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
+<a id="mai-sdd-dashboard"></a>
 
 <a id="run-from-source"></a>
 
-### 从源码运行
+### 使用 MAI SDD Dashboard
 
-如需从仓库源码运行：
+本分支的 [MAI SDD Dashboard](packages/workspace/mai-sdd-dashboard/README.zh.md) 是 DeepSeek Harness Web 的只读规格工作台。它扫描当前工作区的 `mai-specs/`，按 Feature 组织 Markdown 文档，支持按 Feature 标题、文件名和正文搜索。浏览和搜索无需 API Key，也无需发送聊天消息。
+
+**准备环境。** 在 Apple 芯片 Mac 上使用本地 Host、Xcode 命令行工具和原生 arm64 Node.js。请使用 Node.js 26.15.0 和根目录 `package.json` 中指定的 pnpm 版本。请从包含 `packages/workspace/mai-sdd-dashboard/` 的本分支仓库根目录执行。构建会生成插件和配套的 macOS 原生读取扩展。
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
-pnpm install
-pnpm run build
-pnpm dsh web
+node -p "process.version + ' ' + process.platform + ' ' + process.arch"
+pnpm --version
+xcode-select -p
+pnpm install --frozen-lockfile
+pnpm run build:artifacts
+pnpm run build:check
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
+**配置并启动。** 确认第一条命令输出包含 `darwin arm64`。首次使用时把本地插件链接到 Web profile。配置检查应输出 `- id: mai-sdd-dashboard`。启动后打开终端打印的完整本机链接。
 
-## 社区与支持
+```sh
+pnpm dsh plugin --profile web add ./packages/workspace/mai-sdd-dashboard
+pnpm dsh web --dump-config | grep 'id: mai-sdd-dashboard'
+pnpm dsh web --no-open
+```
 
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
+以后在同一仓库启动只需执行 `pnpm dsh web --no-open`。如果默认端口 3080 已被占用（`EADDRINUSE`），改用 `pnpm dsh web --port 3081 --no-open`，打开这次启动打印的链接。按 Ctrl+C 停止服务。修改插件源码后重新构建再启动。
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="DeepSeek Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="DeepSeek Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
+**用本仓库验证。**
 
-## 参与贡献
+1. 首次进入时阅读预览提示并继续。点击「添加工作区」，选择本仓库根目录，即包含 `mai-specs/` 的上一级目录。
+2. 从左侧导航页脚打开 **MAI SDD Dashboard**，在右侧栏找到 **999 MAI SDD Dashboard**。
+3. 搜索 `PRD.md`，打开 `spec/PRD.md`，确认阅读区显示「PRD：MAI SDD Dashboard」。再搜索 `AC-08` 查看正文片段。清空搜索可返回目录，外部文件更新后点击「刷新规格」。
 
-参见 [CONTRIBUTING.md](CONTRIBUTING.zh.md)。
+**自动验证。** 在装有 Google Chrome 的 Mac 上运行以下命令。两个用例分别验证 Gateway 受限读取和浏览器操作。
 
-## 开发
+```sh
+DSH_MAI_TEST_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  pnpm exec vitest run --config vitest.web.config.ts apps/web/tests/mai-sdd-dashboard.e2e.ts
+```
 
-请先阅读[开发指南](docs/development.zh.md)与[架构文档](docs/architecture.zh.md)。
+**Feature 999 的 SDD 文档** 位于 `mai-specs/999-mai-sdd-dashboard/`。
 
-`pnpm run dev:web` 会在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。完整表格见开发指南的「应用命令」一节。
+- [需求简报](mai-specs/999-mai-sdd-dashboard/BRIEF.md) · [产品规格](mai-specs/999-mai-sdd-dashboard/spec/PRD.md) · [交互原型](mai-specs/999-mai-sdd-dashboard/spec/prototype/index.html)
+- [技术方案](mai-specs/999-mai-sdd-dashboard/design/TECH_DESIGN.md) · [代码设计](mai-specs/999-mai-sdd-dashboard/design/CODE_DESIGN.md) · [验证记录](mai-specs/999-mai-sdd-dashboard/design/VALIDATION.md)
+- [设计评审](mai-specs/999-mai-sdd-dashboard/review/design_review.md) · [测试计划与执行结果](mai-specs/999-mai-sdd-dashboard/test/TEST_PLAN.md) · [代码评审与复评](mai-specs/999-mai-sdd-dashboard/review/code_review.md)
 
-面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
 
 ## 引用
 

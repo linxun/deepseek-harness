@@ -3447,6 +3447,36 @@ export interface LspLocalServerConfig {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-lsp-stdio -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-mai-sdd-dashboard -->
+<a id="deepseek-aidsh-mai-sdd-dashboard"></a>
+
+## `@deepseek-ai/dsh-mai-sdd-dashboard`
+
+- `inject`: `fs` · `workspaceFiles` · `workspaceRegistry` · `remoteAccess`
+- `source`: [`packages/workspace/mai-sdd-dashboard/src/index.ts:24`](../packages/workspace/mai-sdd-dashboard/src/index.ts)
+
+```ts config-catalog
+/** Host scan budgets for browsing, reading and search. */
+export type Config = CatalogLimits
+
+/** Request budgets resolved by the owning plugin configuration. */
+export interface CatalogLimits {
+  /** Additional entries per directory at each expansion. */
+  readonly directoryEntries: number
+  /** Maximum entries inspected per directory. */
+  readonly maxDirectoryEntries: number
+  /** Maximum bytes allowed in one document. */
+  readonly documentBytes: number
+  /** Maximum matches returned per search. */
+  readonly searchResults: number
+  /** Total document bytes available for one content search. */
+  readonly searchBytes: number
+  /** Time allowed for a scan in milliseconds. */
+  readonly scanTimeoutMs: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-mai-sdd-dashboard -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-mcp-client -->
 <a id="deepseek-aidsh-mcp-client"></a>
 
